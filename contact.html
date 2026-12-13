@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Contact | Millfield Biker Club</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+
+        <header>
+            <b>Millfield Biker Club</b>
+
+            <nav aria-label="Main menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="merchandise.html">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="events.html">News and events</a>
+                <a href="contact.html" aria-current="page">Contact</a>
+            </nav>
+        </header>
+
+        <main id="main">
+            <h1>Contact the club</h1>
+            <p>Speak to Ken about membership, services or a collectable.</p>
+            <p>
+                Telephone <a href="tel:+442890180000">028 9018 0000</a>
+                <br>Email <a href="mailto:secretary@millfieldbikerclub.example">secretary@millfieldbikerclub.example</a>
+            </p>
+
+            <form name="enquiry">
+
+                <label for="name">Your name</label>
+                <input id="name" name="name" required>
+
+                <label for="email">Your email</label>
+                <input id="email" name="email" type="email" required>
+
+                <label for="message">Your message</label>
+                <textarea id="message" name="message" required></textarea>
+
+                <button>Prepare email</button>
+                <p id="feedback" role="status"></p>
+                <a id="draft" hidden>Open email draft</a>
+            </form>
+
+            <h2>Find the meeting point</h2>
+            <p>Our meeting area is on Millfield, Belfast.</p>
+            <iframe title="Map of the Millfield area in Belfast" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-5.945%2C54.598%2C-5.932%2C54.605"></iframe>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Millfield%2C+Belfast">Get directions to Millfield</a>
+        </main>
+
+        <footer>
+            Millfield Biker Club · Northern Ireland<br>
+            Classic motorcycles in Northern Ireland.
+        </footer>
+
+        <script>
+            const form = document.querySelector('form');
+
+            if (form) {
+                const fields = [form.elements.name, form.elements.message];
+
+                function checkText(field) {
+                    field.setCustomValidity(field.value.trim() ? '' : 'Please enter some text.');
+                }
+
+                for (const field of fields) {
+                    field.addEventListener('input', function () {
+                        checkText(field);
+                    });
+                }
+
+                form.addEventListener('submit', function (event) {
+
+                    for (const field of fields) checkText(field);
+                    if (!form.reportValidity()) {
+                        event.preventDefault();
+                        return;
+                    }
+                    event.preventDefault();
+
+                    const body = 'From: ' + form.elements.name.value.trim()
+                        + '\nReply to: ' + form.elements.email.value
+                        + '\n\n' + form.elements.message.value.trim();
+
+                    const draft = document.querySelector('#draft');
+                    draft.href = 'mailto:secretary@millfieldbikerclub.example?subject=Club%20enquiry&body='
+                        + encodeURIComponent(body);
+                    draft.hidden = false;
+                    document.querySelector('#feedback').textContent = 'Your email is ready. Open your draft to review and send it.';
+                });
+
+                form.addEventListener('input', function () {
+                    document.querySelector('#draft').hidden = true;
+                    document.querySelector('#feedback').textContent = '';
+                });
+            }
+        </script>
+    </body>
+</html>

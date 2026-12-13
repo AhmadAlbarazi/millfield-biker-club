@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Merchandise | Millfield Biker Club</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+
+        <header>
+            <b>Millfield Biker Club</b>
+
+            <nav aria-label="Main menu">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="merchandise.html" aria-current="page">Merchandise</a>
+                <a href="services.html">Services</a>
+                <a href="events.html">News and events</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+        </header>
+
+        <main id="main">
+            <h1>Club memorabilia</h1>
+            <p>Browse the collection and contact the club to ask about an item.</p>
+
+            <label for="category">Type of collectable</label>
+            <select id="category">
+                <option>All</option>
+                <option>Badges</option>
+                <option>Helmets</option>
+                <option>Handlebars</option>
+                <option>Clothes</option>
+                <option>Gloves</option>
+            </select>
+            <p id="count" role="status">5 items</p>
+
+            <div class="grid">
+                <article data-category="Badges">
+                    <img src="images/badges.jpg" alt="winged club badge">
+                    <h2>Winged club badge</h2>
+                    <strong>£6</strong>
+                    <p>A brass-coloured pin for a jacket or display board.</p>
+                </article>
+
+                <article data-category="Helmets">
+                    <img src="images/helmets.jpg" alt="display helmet">
+                    <h2>Display helmet</h2>
+                    <strong>£45</strong>
+                    <p>A cream display piece for collectors. For display use only.</p>
+                </article>
+
+                <article data-category="Handlebars">
+                    <img src="images/handlebars.jpg" alt="classic bars">
+                    <h2>Classic bars</h2>
+                    <strong>£30</strong>
+                    <p>A polished set of bars for a workshop display.</p>
+                </article>
+
+                <article data-category="Clothes">
+                    <img src="images/clothes.jpg" alt="club t-shirt">
+                    <h2>Club T-shirt</h2>
+                    <strong>£18</strong>
+                    <p>Black cotton with a small gold club mark.</p>
+                </article>
+
+                <article data-category="Gloves">
+                    <img src="images/gloves.jpg" alt="riding gloves">
+                    <h2>Riding gloves</h2>
+                    <strong>£24</strong>
+                    <p>Brown leather gloves with a short cuff.</p>
+                </article>
+            </div>
+
+            <a class="button" href="contact.html">Ask about an item</a>
+        </main>
+
+        <footer>
+            Millfield Biker Club · Northern Ireland<br>
+            Classic motorcycles in Northern Ireland.
+        </footer>
+
+        <script>
+            const category = document.querySelector('#category');
+
+            if (category) {
+                category.addEventListener('change', function () {
+                    let total = 0;
+
+                    for (const item of document.querySelectorAll('[data-category]')) {
+                        item.hidden = category.value !== 'All' && item.dataset.category !== category.value;
+                        if (!item.hidden) total++;
+                    }
+
+                    document.querySelector('#count').textContent = total + (total === 1 ? ' item' : ' items');
+                });
+            }
+        </script>
+    </body>
+</html>
